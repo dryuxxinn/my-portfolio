@@ -1,0 +1,12 @@
+/* Styling tambahan khusus untuk halaman Project (dipindahkan persis dari project.html) */
+.project-title-link {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.project-title-link:hover {
+  color: var(--accent-cyan);
+}
+.portfolio-overlay {
+  gap: 15px;
+}
