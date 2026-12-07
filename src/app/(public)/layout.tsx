@@ -1,20 +1,90 @@
-import Header from "@/components/public/Header";
-import VendorInit from "@/components/public/VendorInit";
-import { profileSettings } from "@/data/portfolio";
+import { getProfileSettings } from "@/modules/profile/repository";
+import { getPublishedProjects } from "@/modules/projects/repository";
+import { getFullResumeData } from "@/modules/resume/repository";
+import TerminalOverlay from "@/modules/terminal/components/TerminalOverlay";
+import Footer from "@/shared/components/public/Footer";
+import Header from "@/shared/components/public/Header";
+import VendorInit from "@/shared/components/public/VendorInit";
 
-export default function PublicLayout({
+export default async function PublicLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [profile, resume, projects] = await Promise.all([
+    getProfileSettings(),
+    getFullResumeData(),
+    getPublishedProjects(),
+  ]);
+
   return (
     <>
       <div className="bg-glow orb-1"></div>
       <div className="bg-glow orb-2"></div>
 
-      <Header profile={profileSettings} />
+      <Header
+        blogUrl={profile.blog_url}
+        githubUrl={profile.github_url}
+        instagramUrl={profile.instagram_url}
+        linkedinUrl={profile.linkedin_url}
+      />
 
       {children}
+
+      <Footer
+        fullName={profile.full_name}
+        heroBio={profile.hero_bio}
+        email={profile.email}
+        location={profile.location}
+        whatsappNumber={profile.whatsapp_number}
+        whatsappDisplay={profile.whatsapp_display}
+        cvPdfUrl={profile.cv_pdf_url}
+        blogUrl={profile.blog_url}
+        githubUrl={profile.github_url}
+        linkedinUrl={profile.linkedin_url}
+        instagramUrl={profile.instagram_url}
+        footerEyebrow={profile.footer_eyebrow}
+        timezone={profile.timezone}
+        footerNote={profile.footer_note}
+      />
+
+      <TerminalOverlay
+        data={{
+          profile: {
+            full_name: profile.full_name,
+            brand_logo: profile.brand_logo,
+            typed_roles: profile.typed_roles,
+            hero_bio: profile.hero_bio,
+            cv_pdf_url: profile.cv_pdf_url,
+            location: profile.location,
+            whatsapp_display: profile.whatsapp_display,
+            email: profile.email,
+            github_url: profile.github_url,
+            linkedin_url: profile.linkedin_url,
+            instagram_url: profile.instagram_url,
+            blog_url: profile.blog_url,
+            terminal_prompt: profile.terminal_prompt,
+          },
+          experiences: resume.experiences.map((e) => ({
+            role: e.role,
+            company: e.company,
+            period: e.period,
+            short_summary: e.short_summary,
+          })),
+          educations: resume.educations.map((e) => ({
+            institution: e.institution,
+            major: e.major,
+            period: e.period,
+          })),
+          skills: resume.skills.map((s) => ({ description: s.description })),
+          tools: resume.tools.map((t) => ({ name: t.name })),
+          projects: projects.map((p) => ({
+            slug: p.slug,
+            short_title: p.short_title,
+            category_badge: p.category_badge,
+          })),
+        }}
+      />
 
       <a
         href="#"

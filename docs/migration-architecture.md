@@ -61,43 +61,45 @@ Tambahkan permanent redirect (`301`) agar link lama yang sudah tersebar di CV/Li
 
 ---
 
-## 3. Struktur Folder Next.js
+## 3. Struktur Folder Next.js (Modular Monolith)
 
 ```text
 src/
-├── app/
+├── app/                            # Thin routing & composition layer
 │   ├── (public)/
-│   │   ├── layout.tsx              # Header, bg-glow orbs, scroll-top, vendor CSS/JS
-│   │   ├── page.tsx                # Home
-│   │   ├── about/page.tsx          # About & Certificates
+│   │   ├── layout.tsx              # Header, bg-glow orbs, scroll-top, VendorInit
+│   │   ├── page.tsx                # Home (compose profile + resume + projects)
+│   │   ├── about/page.tsx          # About (compose profile + resume + certificates)
 │   │   ├── project/
-│   │   │   ├── page.tsx            # List semua project
+│   │   │   ├── page.tsx            # Katalog project
 │   │   │   └── [slug]/page.tsx     # Detail project dinamis
 │   │   └── contact/page.tsx        # Contact
 │   ├── admin/
-│   │   ├── layout.tsx              # Layout khusus admin
+│   │   ├── layout.tsx              # Layout terisolasi .admin-shell
 │   │   ├── login/page.tsx          # Supabase Auth login
 │   │   ├── page.tsx                # Dashboard overview
-│   │   ├── profile/page.tsx        # Edit profil, CV, kontak, social links
-│   │   ├── resume/page.tsx         # CRUD Education, Experience, Skills, Tools
-│   │   ├── certificates/page.tsx   # CRUD Certificates
-│   │   └── projects/page.tsx       # CRUD Projects
-│   └── api/
-│       └── revalidate/route.ts     # Endpoint / Server Action trigger ISR
-├── components/
-│   ├── public/
-│   │   ├── Header.tsx
-│   │   ├── Footer.tsx
-│   │   ├── TypedText.tsx
-│   │   ├── ProjectGallery.tsx      # Swiper + GLightbox wrapper
-│   │   └── VendorInit.tsx          # AOS & preloader handler
-│   └── admin/                      # Form & uploader CMS
-├── lib/
-│   └── supabase/
-│       ├── client.ts               # Browser client
-│       ├── server.ts               # Server component / Server Action client
-│       └── middleware.ts           # Session refresh & proteksi /admin
-└── middleware.ts
+│   │   ├── profile/page.tsx        # ProfileForm
+│   │   ├── resume/page.tsx         # ResumeManager
+│   │   ├── certificates/page.tsx   # CertificatesManager
+│   │   └── projects/page.tsx       # ProjectsManager
+│   └── layout.tsx                  # Root layout + vendor CSS/JS
+├── modules/                        # Domain-driven vertical slices
+│   ├── media/                      # Storage service, upload action, MediaUploader
+│   ├── profile/                    # types, fallback, repository, actions, ProfileForm
+│   ├── resume/                     # types, fallback, repository, actions, ResumeManager
+│   ├── certificates/               # types, fallback, repository, actions, CertificatesManager
+│   └── projects/                   # types, fallback, repository, actions, Gallery/Accordion/Manager
+├── shared/                         # Cross-cutting infra (zero dependency ke modules/)
+│   ├── components/
+│   │   ├── admin/AdminSidebar.tsx
+│   │   └── public/                 # Header, Footer, TypedText, VendorInit
+│   └── lib/
+│       ├── supabase/               # client.ts & server.ts
+│       ├── auth.ts                 # requireAdmin()
+│       ├── revalidate.ts           # revalidatePortfolio()
+│       └── action-result.ts        # ActionResult<T>
+├── styles/                         # CSS asli publik + admin.css terisolasi
+└── middleware.ts                   # Session refresh & proteksi /admin/*
 ```
 
 ---
@@ -275,7 +277,7 @@ create policy "Admin full access projects"
 Detail batasan scope, deliverables, catatan teknis, dan kriteria selesai (*Definition of Done*) tiap fase tersedia di [migration-phases.md](./migration-phases.md).
 
 - [x] **Fase 1 — Inisialisasi & Porting UI**: Setup Next.js App Router, pindahkan `assets/` & CSS asli, porting semua halaman HTML ke komponen React, verifikasi visual 100% identik.
-- [ ] **Fase 2 — Setup Supabase & Seeding**: Jalankan skema SQL, aktifkan RLS, buat bucket `portfolio-media`, upload media existing, dan jalankan script seed data dari konten HTML saat ini.
-- [ ] **Fase 3 — Integrasi Data Dinamis**: Ganti seluruh konten hardcoded di halaman publik dengan query Supabase Server Client.
-- [ ] **Fase 4 — Pembangunan `/admin` CMS**: Implementasi login Supabase Auth, middleware proteksi, form CRUD untuk seluruh tabel, media uploader, dan `revalidatePath()`.
-- [ ] **Fase 5 — Kebersihan, Verifikasi, & Deploy**: Hapus file lama/tidak terpakai (`ICEcoder/`, `index.nginx-debian.html`, `starter-page.html`, `griya-indah-wifi-topology.html`), pasang redirect URL `.html`, verifikasi side-by-side, dan deploy ke production (Vercel / VPS Docker).
+- [x] **Fase 2 — Setup Supabase & Seeding**: Jalankan skema SQL, aktifkan RLS, buat bucket `portfolio-media`, upload media existing, dan jalankan script seed data dari konten HTML saat ini.
+- [x] **Fase 3 — Integrasi Data Dinamis**: Ganti seluruh konten hardcoded di halaman publik dengan query Supabase Server Client.
+- [x] **Fase 4 — Pembangunan `/admin` CMS**: Implementasi login Supabase Auth, middleware proteksi, form CRUD untuk seluruh tabel, media uploader, dan `revalidatePath()`.
+- [x] **Fase 5 — Kebersihan, Verifikasi, & Deploy**: Hapus file lama/tidak terpakai (`ICEcoder/`, `index.nginx-debian.html`, `starter-page.html`, `griya-indah-wifi-topology.html`), pasang redirect URL `.html`, verifikasi side-by-side, dan deploy ke production (Vercel / VPS Docker).

@@ -506,6 +506,17 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 500;
 }
 
+/* Luruskan margin kiri link pertama Navbar dengan container halaman */
+@media (min-width: 1200px) {
+  .navmenu ul {
+    padding-left: 0;
+    margin-left: 0;
+  }
+  .navmenu > ul > li:first-child > a {
+    padding-left: 0;
+  }
+}
+
 #portfolio {
   position: relative;
   z-index: 2;

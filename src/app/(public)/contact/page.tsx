@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { profileSettings } from "@/data/portfolio";
+import ContactForm from "@/modules/messages/components/ContactForm";
+import { getProfileSettings } from "@/modules/profile/repository";
 
-export const metadata: Metadata = {
-  title: "Contact - Bergas Ardiansyah",
-};
+export const revalidate = 60;
 
-export default function ContactPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getProfileSettings();
+  return { title: `Contact - ${profile.full_name}` };
+}
+
+export default async function ContactPage() {
+  const profile = await getProfileSettings();
+
   return (
     <main className="main" style={{ paddingTop: "120px" }}>
       <section id="contact" className="contact section">
@@ -39,7 +45,7 @@ export default function ContactPage() {
                   </div>
                   <div className="content">
                     <h4>Domisili</h4>
-                    <p>{profileSettings.location}</p>
+                    <p>{profile.location}</p>
                   </div>
                 </div>
 
@@ -54,12 +60,12 @@ export default function ContactPage() {
                   <div className="content">
                     <h4>Kontak</h4>
                     <a
-                      href={`https://wa.me/${profileSettings.whatsapp_number}`}
+                      href={`https://wa.me/${profile.whatsapp_number}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-decoration-none text-white"
                     >
-                      {profileSettings.whatsapp_display}
+                      {profile.whatsapp_display}
                     </a>
                   </div>
                 </div>
@@ -76,10 +82,10 @@ export default function ContactPage() {
                     <h4>Email</h4>
                     <p>
                       <a
-                        href={`mailto:${profileSettings.email}`}
+                        href={`mailto:${profile.email}`}
                         className="text-decoration-none text-white"
                       >
-                        {profileSettings.email}
+                        {profile.email}
                       </a>
                     </p>
                   </div>
@@ -98,34 +104,40 @@ export default function ContactPage() {
 
                 <div className="social-links-list d-flex flex-column gap-3">
                   <a
-                    href={profileSettings.github_url}
+                    href={profile.github_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="d-flex align-items-center text-decoration-none text-white"
                   >
                     <i className="bi bi-github fs-4 me-3"></i>{" "}
-                    {profileSettings.github_username}
+                    {profile.github_username}
                   </a>
                   <a
-                    href={profileSettings.linkedin_url}
+                    href={profile.linkedin_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="d-flex align-items-center text-decoration-none text-white"
                   >
                     <i className="bi bi-linkedin fs-4 me-3"></i>{" "}
-                    {profileSettings.linkedin_display}
+                    {profile.linkedin_display}
                   </a>
                   <a
-                    href={profileSettings.instagram_url}
+                    href={profile.instagram_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="d-flex align-items-center text-decoration-none text-white"
                   >
                     <i className="bi bi-instagram fs-4 me-3"></i>{" "}
-                    {profileSettings.instagram_username}
+                    {profile.instagram_username}
                   </a>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div className="row justify-content-center mt-2">
+            <div className="col-lg-10">
+              <ContactForm />
             </div>
           </div>
         </div>

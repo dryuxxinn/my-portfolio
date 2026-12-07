@@ -1,5 +1,5 @@
-/* Styling tambahan untuk halaman Contact (dipindahkan persis dari contact.html) */
-.contact-info-card {
+/* Styling khusus halaman Contact — di-scope ke body.contact-page */
+body.contact-page .contact-info-card {
   background: rgba(17, 26, 38, 0.4);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -10,31 +10,31 @@
   transition: all 0.4s ease;
 }
 
-.contact-info-card.glow-cyan:hover {
+body.contact-page .contact-info-card.glow-cyan:hover {
   border-color: rgba(0, 242, 254, 0.4);
   box-shadow: 0 15px 35px rgba(0, 242, 254, 0.1);
   transform: translateY(-5px);
 }
 
-.contact-info-card.glow-purple:hover {
+body.contact-page .contact-info-card.glow-purple:hover {
   border-color: rgba(177, 34, 229, 0.4);
   box-shadow: 0 15px 35px rgba(177, 34, 229, 0.1);
   transform: translateY(-5px);
 }
 
-.contact-info-card h3 {
+body.contact-page .contact-info-card h3 {
   font-size: 1.8rem;
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 10px;
 }
 
-.contact-info-card > p {
+body.contact-page .contact-info-card > p {
   color: #a3b3bc;
   margin-bottom: 30px;
 }
 
-.info-item .icon-box {
+body.contact-page .info-item .icon-box {
   width: 50px;
   height: 50px;
   background: rgba(255, 255, 255, 0.05);
@@ -46,30 +46,30 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.info-item:hover .icon-box {
+body.contact-page .info-item:hover .icon-box {
   background: rgba(0, 242, 254, 0.15);
   border-color: var(--accent-cyan);
 }
 
-.info-item .icon-box i {
+body.contact-page .info-item .icon-box i {
   color: var(--accent-cyan);
   font-size: 20px;
 }
 
-.info-item .content h4 {
+body.contact-page .info-item .content h4 {
   font-size: 1.1rem;
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 5px;
 }
 
-.info-item .content p {
+body.contact-page .info-item .content p {
   color: #a3b3bc;
   font-size: 0.95rem;
   margin: 0;
 }
 
-.social-links-list a {
+body.contact-page .social-links-list a {
   padding: 15px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.02);
@@ -78,12 +78,33 @@
   font-weight: 500;
 }
 
-.social-links-list a:hover {
+body.contact-page .social-links-list a:hover {
   background: rgba(177, 34, 229, 0.1);
   border-color: var(--accent-purple);
   transform: translateX(10px);
 }
 
-.social-links-list a i {
+body.contact-page .social-links-list a i {
   color: var(--accent-purple);
+}
+
+body.contact-page .contact-input {
+  width: 100%;
+  background: rgba(11, 17, 26, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #ffffff;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.contact-page .contact-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.12);
+}
+
+body.contact-page .contact-input::placeholder {
+  color: #6d7f94;
 }

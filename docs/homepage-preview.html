@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Final Homepage — Bergas Ahmad Ardiansyah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../public/assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* Home & New Sections Preview Styles */
+    body.index-page {
+      background-color: #0b111a;
+      color: #e6edf3;
+      overflow-x: hidden;
+    }
+
+    .snippet-section {
+      padding: 72px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass-card {
+      background: rgba(17, 26, 38, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 242, 254, 0.35);
+      box-shadow: 0 15px 35px rgba(0, 242, 254, 0.12);
+    }
+
+    /* NEW #1: Dynamic Stats Strip */
+    .stats-strip {
+      padding: 10px 0 40px;
+      position: relative;
+      z-index: 2;
+    }
+    .stat-card {
+      background: rgba(17, 26, 38, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.25s ease;
+      height: 100%;
+    }
+    .stat-card:hover {
+      border-color: rgba(0, 242, 254, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 242, 254, 0.1);
+    }
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      color: #00f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    /* NEW #2: Core Expertise 4 Pillars */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #00f2fe;
+      background: rgba(0, 242, 254, 0.08);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .section-eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00f2fe;
+      box-shadow: 0 0 8px #00f2fe;
+    }
+    .pillar-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.14), rgba(177, 34, 229, 0.14));
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      color: #00f2fe;
+    }
+    .pillar-card h4 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .pillar-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pillar-tags span {
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #cbd5e1;
+    }
+
+    /* Luruskan margin kiri item pertama Navbar sejajar dengan Hero & Container */
+    @media (min-width: 1200px) {
+      .navmenu ul {
+        padding-left: 0;
+        margin-left: 0;
+      }
+      .navmenu > ul > li:first-child > a {
+        padding-left: 0 !important;
+      }
+    }
+
+    /* NEW #3: Tech Stack Infinite Marquee — sejajar container + fade kiri/kanan */
+    .marquee-section {
+      padding: 28px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .marquee-viewport {
+      overflow: hidden;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 10%,
+        #000 90%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 10%,
+        #000 90%,
+        transparent 100%
+      );
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 18px;
+      animation: marquee-scroll 28s linear infinite;
+    }
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: rgba(17, 26, 38, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: border-color 0.2s ease;
+    }
+    .marquee-pill:hover {
+      border-color: rgba(0, 242, 254, 0.45);
+    }
+    .marquee-pill img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    /* Resume Snippet List */
+    .resume-snippet-list { list-style: none; padding: 0; margin: 0; }
+    .resume-snippet-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 20px;
+      border-left: 2px solid var(--accent-cyan);
+    }
+    .resume-snippet-list li::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+    .resume-snippet-list h4 { font-size: 1.08rem; font-weight: 600; color: #ffffff; margin-bottom: 4px; }
+    .resume-snippet-list .date { font-size: 0.84rem; color: var(--accent-purple); font-weight: 500; margin-bottom: 5px; }
+    .resume-snippet-list p { font-size: 0.92rem; color: #a3b3bc; margin: 0; }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(180deg, rgba(11, 17, 26, 0) 0%, rgba(17, 26, 38, 0.8) 100%);
+      padding: 96px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      z-index: 2;
+    }
+    .cta-title { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.2; margin-bottom: 18px; }
+
+    /* Upgraded Footer (gaya maxgroup.id) */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      background: #071224;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 72px 0 32px;
+      color: #9ca3af;
+    }
+    .site-footer-orbs { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .site-footer-orb { position: absolute; border-radius: 50%; }
+    .site-footer-orb.orb-top-left {
+      width: 400px; height: 400px; top: -15%; left: -8%;
+      background: radial-gradient(circle, rgba(0, 242, 254, 0.14) 0%, transparent 70%);
+    }
+    .site-footer-orb.orb-bottom-right {
+      width: 450px; height: 450px; bottom: -22%; right: -8%;
+      background: radial-gradient(circle, rgba(177, 34, 229, 0.14) 0%, transparent 70%);
+    }
+    .site-footer-orb.orb-mid-right {
+      width: 300px; height: 300px; top: 25%; right: 12%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.11) 0%, transparent 70%);
+    }
+    .site-footer-name { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
+    .site-footer-tagline { font-size: 0.88rem; color: var(--accent-cyan); margin-bottom: 14px; }
+    .site-footer-bio { font-size: 0.82rem; line-height: 1.7; color: #94a3b8; margin-bottom: 22px; }
+    .site-footer-socials { display: flex; gap: 12px; }
+    .site-footer-socials a {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0; display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: 0.2s;
+    }
+    .site-footer-socials a:hover { transform: scale(1.08); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .site-footer-heading { font-size: 0.98rem; font-weight: 700; color: #ffffff; margin-bottom: 18px; }
+    .site-footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .site-footer-links a { color: #dbe4ee; text-decoration: none; font-size: 0.88rem; }
+    .site-footer-links a:hover { color: var(--accent-cyan); text-decoration: underline; }
+    .site-footer-contact-item { display: flex; align-items: flex-start; gap: 12px; }
+    .site-footer-contact-item i { font-size: 1.15rem; color: var(--accent-cyan); margin-top: 2px; }
+    .site-footer-micro { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #f8fafc; margin-bottom: 4px; }
+    .site-footer-contact-item p, .site-footer-contact-item a { margin: 0; font-size: 0.88rem; color: #94a3b8; text-decoration: none; }
+    .site-footer-bottom {
+      margin-top: 52px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: #64748b;
+    }
+
+    /* Floating Terminal Pill Preview */
+    .term-trigger {
+      position: fixed; left: 20px; bottom: 20px; z-index: 995;
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 50px;
+      background: rgba(11, 17, 26, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 242, 254, 0.4); color: #e6edf3;
+      font-family: Consolas, monospace; font-size: 0.82rem; font-weight: 600;
+    }
+    .term-trigger kbd { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 4px; padding: 1px 6px; font-size: 0.7rem; }
+  </style>
+</head>
+<body class="index-page">
+
+  <div class="bg-glow orb-1"></div>
+  <div class="bg-glow orb-2"></div>
+
+  <!-- Header -->
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#projects-snippet">Project</a></li>
+          <li><a href="#footer">Contact</a></li>
+          <li><a href="https://blog.bgasrdy.my.id" target="_blank">Blog</a></li>
+        </ul>
+      </nav>
+      <div class="header-social-links">
+        <a href="https://github.com/dryuxxinn" target="_blank"><i class="bi bi-github"></i></a>
+        <a href="https://www.instagram.com/bgasrdy/" target="_blank"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/bgasrdy/" target="_blank"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero section">
+      <div class="container">
+        <div class="row gy-5 align-items-center">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="hero-content">
+              <h1 class="hero-name-glow">Bergas Ahmad Ardiansyah</h1>
+              <h2><span class="text-gradient-cyan">Cyber Security Engineer</span></h2>
+              <p>
+                Saya adalah praktisi jaringan yang berfokus pada rancangan jaringan dan keamanan sistem. Berpengalaman dalam konfigurasi router, pengelolaan server Linux dan Windows, serta perancangan topologi jaringan adaptif, saya juga mendalami Penetration Testing dan Cyber Forensic. Terbiasa menggunakan SIEM Wazuh, IDS Snort, dan optimasi server.
+              </p>
+              <div class="hero-actions">
+                <a href="#projects-snippet" class="btn-custom btn-cyan-glow">View Work</a>
+                <a href="#footer" class="btn-custom btn-purple-glow">Let's Talk</a>
+                <a href="../public/CV Bergas Ardiansyah.pdf" class="btn-custom btn-cyan-glow" target="_blank">CV</a>
+              </div>
+              <div class="social-links">
+                <a href="https://www.linkedin.com/in/bgasrdy/" target="_blank"><i class="bi bi-linkedin"></i></a>
+                <a href="https://github.com/dryuxxinn" target="_blank"><i class="bi bi-github"></i></a>
+                <a href="https://www.instagram.com/bgasrdy/" target="_blank"><i class="bi bi-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="hero-image">
+              <div class="image-wrapper">
+                <img src="../public/assets/img/profile/profile-square-11.webp" alt="Bergas Ardiansyah" class="img-fluid profile-img-glow">
+                <div class="floating-elements">
+                  <div class="floating-card ubuntu"><i class="bi bi-ubuntu"></i><span>Ubuntu</span></div>
+                  <div class="floating-card code"><i class="bi bi-code-slash"></i><span>Code</span></div>
+                  <div class="floating-card creativity"><i class="bi bi-shield-check"></i><span>Security</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NEW: DYNAMIC STATS STRIP (Auto dari Supabase) -->
+    <section class="stats-strip">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="bi bi-kanban"></i></div>
+              <div>
+                <div class="stat-value">7+</div>
+                <div class="stat-label">Published Projects</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="bi bi-award"></i></div>
+              <div>
+                <div class="stat-value">12+</div>
+                <div class="stat-label">Certifications</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="bi bi-cpu"></i></div>
+              <div>
+                <div class="stat-value">11+</div>
+                <div class="stat-label">Tools &amp; Stack</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="bi bi-shield-lock"></i></div>
+              <div>
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">SecOps &amp; Infra Focus</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NEW: CORE EXPERTISE (4 PILAR) -->
+    <section id="expertise" class="snippet-section">
+      <div class="container">
+        <div class="mb-5">
+          <div class="section-eyebrow"><span class="dot"></span> Core Expertise</div>
+          <h2 class="fw-bold text-white" style="font-size: 2.35rem;">
+            Fokus <span class="text-gradient-cyan">Keahlian Utama</span>
+          </h2>
+          <p class="text-secondary mb-0">4 pilar kompetensi utama dalam membangun, mengelola, dan mengamankan infrastruktur IT.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="glass-card pillar-card">
+              <div class="pillar-icon"><i class="bi bi-diagram-3"></i></div>
+              <h4>Network Engineering</h4>
+              <p>Perancangan topologi adaptif, konfigurasi router, firewall, VPN, dan manajemen akses jaringan.</p>
+              <div class="pillar-tags">
+                <span>Cisco</span><span>Mikrotik</span><span>VPN</span><span>Firewall</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="glass-card pillar-card">
+              <div class="pillar-icon"><i class="bi bi-shield-shaded"></i></div>
+              <h4>SIEM &amp; SOC Monitoring</h4>
+              <p>Deteksi ancaman real-time, korelasi log server/endpoint, IDS/IPS, dan respons insiden keamanan.</p>
+              <div class="pillar-tags">
+                <span>Wazuh</span><span>Suricata</span><span>Snort</span><span>Forensic</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="glass-card pillar-card">
+              <div class="pillar-icon"><i class="bi bi-hdd-rack"></i></div>
+              <h4>Server &amp; Virtualization</h4>
+              <p>Administrasi server Linux &amp; Windows, virtualisasi cluster, backup rutin, serta dukungan 24/7.</p>
+              <div class="pillar-tags">
+                <span>Linux</span><span>Windows</span><span>Proxmox</span><span>VMware</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="glass-card pillar-card">
+              <div class="pillar-icon"><i class="bi bi-box-seam"></i></div>
+              <h4>DevOps &amp; Self-Hosting</h4>
+              <p>Deployment container, manajemen reverse proxy, DNS, SSL/TLS, dan akses aman Cloudflare Tunnel.</p>
+              <div class="pillar-tags">
+                <span>Docker</span><span>Nginx</span><span>Cloudflare</span><span>SSL/TLS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NEW: TECH STACK INFINITE MARQUEE (sejajar .container + fade kiri/kanan) -->
+    <section class="marquee-section" aria-label="Tools and Tech Stack">
+      <div class="container">
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+        <!-- Set 1 -->
+        <div class="marquee-pill"><img src="https://www.svgrepo.com/show/452054/linux.svg" alt="Linux"> Linux</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/windows-11.webp" alt="Windows"> Windows Server</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/cisco.webp" alt="Cisco"> Cisco</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mikrotik-light.svg" alt="Mikrotik"> Mikrotik</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/wazuh.webp" alt="Wazuh"> Wazuh SIEM</div>
+        <div class="marquee-pill"><img src="../public/assets/img/snort.svg" alt="Snort"> Snort IDS</div>
+        <div class="marquee-pill"><img src="https://img.icons8.com/color/96/vmware.png" alt="VMware"> VMware</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/proxmox-light.webp" alt="Proxmox"> Proxmox</div>
+        <div class="marquee-pill"><img src="https://img.icons8.com/color/96/docker.png" alt="Docker"> Docker</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/github-light.webp" alt="GitHub"> GitHub</div>
+        <!-- Set 2 (duplicate for seamless loop) -->
+        <div class="marquee-pill"><img src="https://www.svgrepo.com/show/452054/linux.svg" alt="Linux"> Linux</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/windows-11.webp" alt="Windows"> Windows Server</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/cisco.webp" alt="Cisco"> Cisco</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mikrotik-light.svg" alt="Mikrotik"> Mikrotik</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/wazuh.webp" alt="Wazuh"> Wazuh SIEM</div>
+        <div class="marquee-pill"><img src="../public/assets/img/snort.svg" alt="Snort"> Snort IDS</div>
+        <div class="marquee-pill"><img src="https://img.icons8.com/color/96/vmware.png" alt="VMware"> VMware</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/proxmox-light.webp" alt="Proxmox"> Proxmox</div>
+        <div class="marquee-pill"><img src="https://img.icons8.com/color/96/docker.png" alt="Docker"> Docker</div>
+        <div class="marquee-pill"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/github-light.webp" alt="GitHub"> GitHub</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RESUME SNIPPET -->
+    <section id="resume-snippet" class="snippet-section">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <div class="glass-card">
+              <h3 class="mb-4 text-white"><i class="bi bi-briefcase text-gradient-cyan me-2"></i> Pengalaman Terbaru</h3>
+              <ul class="resume-snippet-list">
+                <li>
+                  <h4>SOC Analyst Internship</h4>
+                  <div class="date">2025 | PT. Krakatau Sarana Properti</div>
+                  <p>Menganalisis log aktivitas, mendeteksi anomali jaringan, dan simulasi tools SIEM.</p>
+                </li>
+                <li>
+                  <h4>Junior Data Analyst</h4>
+                  <div class="date">2023 - 2024 | Partai Persatuan Pembangunan</div>
+                  <p>Mengelola dan menganalisis data, serta menyusun pelaporan hasil analisis yang akurat.</p>
+                </li>
+              </ul>
+              <div class="mt-4">
+                <a href="#" class="btn-custom btn-cyan-glow" style="padding: 8px 20px; font-size: 0.9rem;">Lihat Detail About &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="glass-card">
+              <h3 class="mb-4 text-white"><i class="bi bi-mortarboard text-gradient-purple me-2"></i> Pendidikan &amp; Tools</h3>
+              <ul class="resume-snippet-list mb-4">
+                <li>
+                  <h4>Teknik Informatika (S1)</h4>
+                  <div class="date">2025 - Sekarang | Universitas Trilogi</div>
+                </li>
+                <li>
+                  <h4>Cyber Security</h4>
+                  <div class="date">2023 - 2025 | CEP CCIT FT Universitas Indonesia</div>
+                </li>
+              </ul>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge" style="background: rgba(0, 242, 254, 0.1); border: 1px solid #00f2fe; color: #00f2fe; padding: 6px 12px;">Linux</span>
+                <span class="badge" style="background: rgba(0, 242, 254, 0.1); border: 1px solid #00f2fe; color: #00f2fe; padding: 6px 12px;">Cisco</span>
+                <span class="badge" style="background: rgba(0, 242, 254, 0.1); border: 1px solid #00f2fe; color: #00f2fe; padding: 6px 12px;">Wazuh</span>
+                <span class="badge" style="background: rgba(0, 242, 254, 0.1); border: 1px solid #00f2fe; color: #00f2fe; padding: 6px 12px;">Docker</span>
+                <span class="badge" style="background: rgba(0, 242, 254, 0.1); border: 1px solid #00f2fe; color: #00f2fe; padding: 6px 12px;">Mikrotik</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FEATURED PROJECTS -->
+    <section id="projects-snippet" class="snippet-section">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+          <div>
+            <h2 class="fw-bold text-white" style="font-size: 2.4rem;">Featured <span class="text-gradient-cyan">Projects</span></h2>
+            <p class="text-light mb-0">Beberapa implementasi sistem dan jaringan terbaru saya.</p>
+          </div>
+          <div class="d-none d-md-block">
+            <a href="#" class="btn-custom btn-purple-glow">Lihat Semua Project</a>
+          </div>
+        </div>
+
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="glass-card p-0 overflow-hidden d-flex flex-column">
+              <img src="../public/assets/img/portfolio/wazuh-suri1.webp" class="img-fluid w-100" alt="Wazuh Suricata" style="height: 220px; object-fit: cover;">
+              <div class="p-4 flex-grow-1 d-flex flex-column">
+                <h4 class="text-white fw-semibold" style="font-size: 1.15rem;">Integrasi SIEM Wazuh &amp; Suricata</h4>
+                <p style="color: #a3b3bc; font-size: 0.9rem;" class="mb-4">Mendeteksi ancaman jaringan secara real-time dengan integrasi IDS dan visualisasi log.</p>
+                <div class="mt-auto"><a href="#" class="text-gradient-cyan fw-bold text-decoration-none">Read Case Study &rarr;</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="glass-card p-0 overflow-hidden d-flex flex-column">
+              <img src="../public/assets/img/portfolio/Armbian1.webp" class="img-fluid w-100" alt="CasaOS" style="height: 220px; object-fit: cover;">
+              <div class="p-4 flex-grow-1 d-flex flex-column">
+                <h4 class="text-white fw-semibold" style="font-size: 1.15rem;">Home Server CasaOS STB HG680P</h4>
+                <p style="color: #a3b3bc; font-size: 0.9rem;" class="mb-4">Eksplorasi pembuatan server lokal hemat daya menggunakan STB bekas dan manajemen container.</p>
+                <div class="mt-auto"><a href="#" class="text-gradient-cyan fw-bold text-decoration-none">Read Case Study &rarr;</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="glass-card p-0 overflow-hidden d-flex flex-column">
+              <img src="../public/assets/img/portfolio/blog.png" class="img-fluid w-100" alt="Self Hosted Blog" style="height: 220px; object-fit: cover;">
+              <div class="p-4 flex-grow-1 d-flex flex-column">
+                <h4 class="text-white fw-semibold" style="font-size: 1.15rem;">Self-Hosted Container Blog</h4>
+                <p style="color: #a3b3bc; font-size: 0.9rem;" class="mb-4">Deployment infrastruktur web statis menggunakan Nginx, Docker, dan akses aman Cloudflare Tunnel.</p>
+                <div class="mt-auto"><a href="#" class="text-gradient-cyan fw-bold text-decoration-none">Read Case Study &rarr;</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA SECTION -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="cta-title"><span class="text-gradient-primary">Ready to Secure Your System?</span></h2>
+        <p class="text-light mb-5 fs-5">Mari berkolaborasi untuk membangun infrastruktur jaringan yang aman dan efisien.</p>
+        <a href="#footer" class="btn-custom btn-cyan-glow" style="padding: 15px 40px; font-size: 1.05rem;">Hubungi Saya Sekarang <i class="bi bi-envelope ms-2"></i></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. UPGRADED FOOTER (gaya maxgroup.id) -->
+  <footer id="footer" class="site-footer">
+    <div class="site-footer-orbs" aria-hidden="true">
+      <span class="site-footer-orb orb-top-left"></span>
+      <span class="site-footer-orb orb-bottom-right"></span>
+      <span class="site-footer-orb orb-mid-right"></span>
+    </div>
+    <div class="container position-relative" style="z-index: 2;">
+      <div class="row gy-5 align-items-start">
+        <div class="col-lg-4">
+          <h3 class="site-footer-name">Bergas Ahmad Ardiansyah</h3>
+          <p class="site-footer-tagline">Let's build something secure.</p>
+          <p class="site-footer-bio">Saya adalah praktisi jaringan yang berfokus pada rancangan jaringan dan keamanan sistem, SIEM Wazuh, IDS Snort, serta optimasi server.</p>
+          <div class="site-footer-socials">
+            <a href="https://github.com/dryuxxinn" target="_blank"><i class="bi bi-github"></i></a>
+            <a href="https://www.linkedin.com/in/bgasrdy/" target="_blank"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.instagram.com/bgasrdy/" target="_blank"><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/6285179958005" target="_blank"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 class="site-footer-heading">Navigasi</h4>
+          <ul class="site-footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#projects-snippet">Project</a></li>
+            <li><a href="#footer">Contact</a></li>
+            <li><a href="https://blog.bgasrdy.my.id" target="_blank">Blog <i class="bi bi-arrow-up-right"></i></a></li>
+            <li><a href="../public/CV Bergas Ardiansyah.pdf" target="_blank">CV (PDF) <i class="bi bi-arrow-up-right"></i></a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-6">
+          <h4 class="site-footer-heading">Kontak</h4>
+          <div class="row g-4">
+            <div class="col-sm-6 d-flex flex-column gap-4">
+              <div class="site-footer-contact-item">
+                <i class="bi bi-geo-alt"></i>
+                <div>
+                  <span class="site-footer-micro">DOMISILI</span>
+                  <p>Depok, Indonesia</p>
+                </div>
+              </div>
+              <div class="site-footer-contact-item">
+                <i class="bi bi-clock"></i>
+                <div>
+                  <span class="site-footer-micro">ZONA WAKTU</span>
+                  <p>UTC+7 (WIB)</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 d-flex flex-column gap-4">
+              <div class="site-footer-contact-item">
+                <i class="bi bi-envelope"></i>
+                <div>
+                  <span class="site-footer-micro">EMAIL</span>
+                  <a href="mailto:bgasrdy@gmail.com">bgasrdy@gmail.com</a>
+                </div>
+              </div>
+              <div class="site-footer-contact-item">
+                <i class="bi bi-whatsapp"></i>
+                <div>
+                  <span class="site-footer-micro">WHATSAPP</span>
+                  <a href="https://wa.me/6285179958005" target="_blank">+62 851 7995 8005</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <p class="mb-0">&copy; 2026 Bergas Ahmad Ardiansyah. All rights reserved.</p>
+        <span style="font-family: Consolas, monospace; font-size: 0.78rem; color: #94a3b8;">Press Ctrl + K for terminal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Terminal Button Preview -->
+  <div class="term-trigger">
+    <i class="bi bi-terminal"></i>
+    <span>Terminal</span>
+    <kbd>Ctrl K</kbd>
+  </div>
+
+</body>
+</html>

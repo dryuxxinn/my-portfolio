@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ProjectAccordion from "@/components/public/ProjectAccordion";
-import ProjectGallery from "@/components/public/ProjectGallery";
-import { getProjectBySlug, projects } from "@/data/portfolio";
+import ProjectViewTracker from "@/modules/analytics/components/ProjectViewTracker";
+import ProjectAccordion from "@/modules/projects/components/ProjectAccordion";
+import ProjectGallery from "@/modules/projects/components/ProjectGallery";
+import {
+  getProjectBySlug,
+  getPublishedProjectSlugs,
+} from "@/modules/projects/repository";
+
+export const revalidate = 60;
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return projects
-    .filter((p) => p.is_published)
-    .map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const slugs = await getPublishedProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProjectDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlug(slug);
   if (!project) {
     return { title: "Project Not Found - Bergas Ardiansyah" };
   }
@@ -32,7 +37,7 @@ export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlug(slug);
 
   if (!project) {
     notFound();
@@ -44,6 +49,7 @@ export default async function ProjectDetailPage({
 
   return (
     <main className="main" style={{ paddingTop: "120px" }}>
+      <ProjectViewTracker slug={project.slug} />
       <section id="portfolio-details" className="portfolio-details section">
         <div className="container" data-aos="fade-up" data-aos-delay="100">
           <div className="row gy-5">
@@ -117,17 +123,18 @@ export default async function ProjectDetailPage({
                         <i className="bi bi-box-arrow-up-right ms-2"></i>
                       </a>
                     )}
-                    {project.secondary_cta_url && project.secondary_cta_label && (
-                      <a
-                        href={project.secondary_cta_url}
-                        className="btn-next-project"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {project.secondary_cta_label}{" "}
-                        <i className="bi bi-arrow-right"></i>
-                      </a>
-                    )}
+                    {project.secondary_cta_url &&
+                      project.secondary_cta_label && (
+                        <a
+                          href={project.secondary_cta_url}
+                          className="btn-next-project"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {project.secondary_cta_label}{" "}
+                          <i className="bi bi-arrow-right"></i>
+                        </a>
+                      )}
                   </div>
                 )}
               </div>

@@ -2,15 +2,15 @@ import { config } from "dotenv";
 import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { fallbackCertificates } from "../src/modules/certificates/fallback";
+import { fallbackProfile } from "../src/modules/profile/fallback";
+import { fallbackProjects } from "../src/modules/projects/fallback";
 import {
-  certificates,
-  educations,
-  experiences,
-  profileSettings,
-  projects,
-  skills,
-  tools,
-} from "../src/data/portfolio";
+  fallbackEducations,
+  fallbackExperiences,
+  fallbackSkills,
+  fallbackTools,
+} from "../src/modules/resume/fallback";
 
 config({ path: path.resolve(process.cwd(), ".env.local") });
 
@@ -54,10 +54,7 @@ function toStorageKey(localPublicPath: string, folder: string): string {
   return `${folder}/${baseName}`;
 }
 
-async function resolveMediaUrl(
-  url: string,
-  folder: string
-): Promise<string> {
+async function resolveMediaUrl(url: string, folder: string): Promise<string> {
   if (skipUpload || /^https?:\/\//i.test(url)) {
     return url;
   }
@@ -99,19 +96,19 @@ async function seed() {
     `Mulai seeding ke Supabase (${skipUpload ? "tanpa upload storage" : "dengan upload ke bucket portfolio-media"})...`
   );
 
-  // 1. Profile Settings (upsert singleton id = 1)
+  // 1. Profile Settings
   const profileImageUrl = await resolveMediaUrl(
-    profileSettings.profile_image_url,
+    fallbackProfile.profile_image_url,
     "profile"
   );
-  const cvPdfUrl = await resolveMediaUrl(profileSettings.cv_pdf_url, "cv");
+  const cvPdfUrl = await resolveMediaUrl(fallbackProfile.cv_pdf_url, "cv");
 
   const { error: profileError } = await supabase
     .from("profile_settings")
     .upsert(
       {
         id: 1,
-        ...profileSettings,
+        ...fallbackProfile,
         profile_image_url: profileImageUrl,
         cv_pdf_url: cvPdfUrl,
         updated_at: new Date().toISOString(),
@@ -123,46 +120,51 @@ async function seed() {
 
   // 2. Experiences
   await supabase.from("experiences").delete().neq("sort_order", -9999);
-  const { error: expError } = await supabase.from("experiences").insert(
-    experiences.map(({ id: _id, ...rest }) => rest)
-  );
+  const { error: expError } = await supabase
+    .from("experiences")
+    .insert(fallbackExperiences.map(({ id: _id, ...rest }) => rest));
   if (expError) throw expError;
-  console.log(`Seeded: experiences (${experiences.length})`);
+  console.log(`Seeded: experiences (${fallbackExperiences.length})`);
 
   // 3. Educations
   await supabase.from("educations").delete().neq("sort_order", -9999);
-  const { error: eduError } = await supabase.from("educations").insert(
-    educations.map(({ id: _id, ...rest }) => rest)
-  );
+  const { error: eduError } = await supabase
+    .from("educations")
+    .insert(fallbackEducations.map(({ id: _id, ...rest }) => rest));
   if (eduError) throw eduError;
-  console.log(`Seeded: educations (${educations.length})`);
+  console.log(`Seeded: educations (${fallbackEducations.length})`);
 
   // 4. Skills
   await supabase.from("skills").delete().neq("sort_order", -9999);
-  const { error: skillError } = await supabase.from("skills").insert(
-    skills.map(({ id: _id, ...rest }) => rest)
-  );
+  const { error: skillError } = await supabase
+    .from("skills")
+    .insert(fallbackSkills.map(({ id: _id, ...rest }) => rest));
   if (skillError) throw skillError;
-  console.log(`Seeded: skills (${skills.length})`);
+  console.log(`Seeded: skills (${fallbackSkills.length})`);
 
   // 5. Tools
   await supabase.from("tools").delete().neq("sort_order", -9999);
   const toolsPayload = await Promise.all(
-    tools.map(async ({ id: _id, ...rest }) => ({
+    fallbackTools.map(async ({ id: _id, ...rest }) => ({
       ...rest,
       icon_url: await resolveMediaUrl(rest.icon_url, "tools"),
     }))
   );
-  const { error: toolError } = await supabase.from("tools").insert(toolsPayload);
+  const { error: toolError } = await supabase
+    .from("tools")
+    .insert(toolsPayload);
   if (toolError) throw toolError;
   console.log(`Seeded: tools (${toolsPayload.length})`);
 
   // 6. Certificates
   await supabase.from("certificates").delete().neq("sort_order", -9999);
   const certsPayload = await Promise.all(
-    certificates.map(async ({ id: _id, ...rest }) => ({
+    fallbackCertificates.map(async ({ id: _id, ...rest }) => ({
       ...rest,
-      image_url: await resolveMediaUrl(rest.image_url, `certificates/${rest.category}`),
+      image_url: await resolveMediaUrl(
+        rest.image_url,
+        `certificates/${rest.category}`
+      ),
     }))
   );
   const { error: certError } = await supabase
@@ -171,16 +173,16 @@ async function seed() {
   if (certError) throw certError;
   console.log(`Seeded: certificates (${certsPayload.length})`);
 
-  // 7. Projects (upsert by slug)
+  // 7. Projects
   const projectsPayload = await Promise.all(
-    projects.map(async ({ id: _id, ...rest }) => ({
+    fallbackProjects.map(async ({ id: _id, ...rest }) => ({
       ...rest,
       thumbnail_url: await resolveMediaUrl(rest.thumbnail_url, "projects"),
       gallery_urls: await Promise.all(
         rest.gallery_urls.map((u) => resolveMediaUrl(u, "projects"))
       ),
       thumbnail_grid_urls: await Promise.all(
-        (rest.thumbnail_grid_urls ?? []).map((u) =>
+        (rest.thumbnail_grid_urls ?? rest.gallery_urls).map((u) =>
           resolveMediaUrl(u, "projects")
         )
       ),

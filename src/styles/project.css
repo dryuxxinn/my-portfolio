@@ -1,12 +1,115 @@
-/* Styling tambahan khusus untuk halaman Project (dipindahkan persis dari project.html) */
-.project-title-link {
+/* Styling khusus halaman Project — di-scope ke body.portfolio-page */
+body.portfolio-page .project-title-link {
   color: #ffffff;
   text-decoration: none;
   transition: color 0.3s ease;
 }
-.project-title-link:hover {
+body.portfolio-page .project-title-link:hover {
   color: var(--accent-cyan);
 }
-.portfolio-overlay {
+body.portfolio-page .portfolio-overlay {
   gap: 15px;
+}
+body.portfolio-page .portfolio-details-link i {
+  font-size: 1.8rem;
+  color: var(--contrast-color);
+  background: var(--accent-purple);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px var(--accent-purple);
+  transition: all 0.3s ease;
+}
+body.portfolio-page .portfolio-details-link i:hover {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 20px var(--accent-cyan);
+  transform: scale(1.1);
+}
+body.portfolio-page .portfolio-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+body.portfolio-page .portfolio-img img {
+  height: 220px;
+  object-fit: cover;
+}
+body.portfolio-page .portfolio-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.portfolio-page .project-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.portfolio-page .project-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.portfolio-page .project-filter-chip {
+  background: rgba(17, 26, 38, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #c5d1db;
+  padding: 7px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+body.portfolio-page .project-filter-chip:hover,
+body.portfolio-page .project-filter-chip.active {
+  background: rgba(0, 242, 254, 0.14);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 14px rgba(0, 242, 254, 0.18);
+}
+
+body.portfolio-page .project-search-box {
+  position: relative;
+  min-width: 260px;
+  flex: 0 1 320px;
+}
+
+body.portfolio-page .project-search-box i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7c8da1;
+  font-size: 0.9rem;
+}
+
+body.portfolio-page .project-search-box input {
+  width: 100%;
+  background: rgba(17, 26, 38, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50px;
+  padding: 8px 16px 8px 38px;
+  color: #ffffff;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.portfolio-page .project-search-box input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.12);
+}
+
+body.portfolio-page .project-search-box input::placeholder {
+  color: #6d7f94;
 }

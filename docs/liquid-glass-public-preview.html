@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Public — Dark Cyber Liquid Glass | Bergas Ahmad Ardiansyah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --lg-bg: #050914;
+      --lg-glass: rgba(13, 22, 40, 0.56);
+      --lg-glass-strong: rgba(14, 24, 45, 0.72);
+      --lg-glass-hover: rgba(20, 33, 60, 0.72);
+      --lg-border: rgba(255, 255, 255, 0.09);
+      --lg-border-cyan: rgba(0, 242, 254, 0.36);
+      --lg-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+      --lg-cyan: #00f2fe;
+      --lg-blue: #4facfe;
+      --lg-purple: #b122e5;
+      --lg-emerald: #34d399;
+      --lg-amber: #fbbf24;
+      --lg-text: #eef4fa;
+      --lg-muted: #93a6ba;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--lg-bg);
+      color: var(--lg-text);
+      font-family: "Poppins", "Roboto", sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Ambient Mesh Orbs + Cyber Grid */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: -2;
+      transition: opacity 0.4s ease;
+    }
+    .bg-orb-1 {
+      width: 560px; height: 560px;
+      top: -160px; left: -140px;
+      background: radial-gradient(circle, rgba(0, 242, 254, 0.16) 0%, rgba(79, 172, 254, 0.06) 50%, transparent 72%);
+    }
+    .bg-orb-2 {
+      width: 600px; height: 600px;
+      top: 34%; right: -180px;
+      background: radial-gradient(circle, rgba(177, 34, 229, 0.14) 0%, rgba(0, 140, 210, 0.06) 50%, transparent 72%);
+    }
+    .bg-orb-3 {
+      width: 500px; height: 500px;
+      bottom: -160px; left: 22%;
+      background: radial-gradient(circle, rgba(0, 242, 254, 0.11) 0%, transparent 70%);
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 30%, transparent 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    /* Compare Mode (Before) */
+    body.compare-before {
+      background-color: #0b111a;
+    }
+    body.compare-before .bg-orb,
+    body.compare-before .bg-grid {
+      opacity: 0;
+    }
+    body.compare-before .lg-card,
+    body.compare-before .lg-stat {
+      background: rgba(17, 26, 38, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      border-radius: 14px;
+    }
+    body.compare-before .site-header.scrolled .nav-shell {
+      border-radius: 0;
+      background: rgba(11, 17, 26, 0.9);
+      box-shadow: none;
+      border-color: rgba(255,255,255,0.06);
+      margin-top: 0;
+    }
+
+    /* Preview Compare Switch */
+    .preview-toolbar {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 1200;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(9, 15, 28, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      font-size: 0.78rem;
+      color: #e6edf3;
+    }
+    .preview-toolbar button {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .preview-toolbar button.active {
+      background: linear-gradient(135deg, var(--lg-cyan), var(--lg-blue));
+      color: #04101a;
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       Floating Glass Navbar (Aligned to Container Margin)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      padding: 14px 0;
+      transition: padding 0.3s ease;
+    }
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .site-header.scrolled .nav-shell {
+      padding: 10px 20px;
+      background: var(--lg-glass-strong);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border-color: rgba(255, 255, 255, 0.11);
+      box-shadow:
+        var(--lg-highlight),
+        0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: #b7c6d6;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(0, 242, 254, 0.45);
+    }
+    .nav-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-social-btn {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #b7c6d6;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+    .nav-social-btn:hover {
+      color: var(--lg-cyan);
+      border-color: var(--lg-border-cyan);
+      background: rgba(0, 242, 254, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       Liquid Glass Card Primitive
+       ========================================================================== */
+    .lg-card {
+      background: var(--lg-glass);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--lg-border);
+      box-shadow:
+        var(--lg-highlight),
+        0 18px 44px rgba(0, 0, 0, 0.34);
+      border-radius: 20px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        background 0.28s ease,
+        box-shadow 0.28s ease;
+    }
+    .lg-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 42%);
+      pointer-events: none;
+    }
+    .lg-card:hover {
+      transform: translateY(-4px);
+      background: var(--lg-glass-hover);
+      border-color: var(--lg-border-cyan);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 22px 50px rgba(0, 0, 0, 0.44),
+        0 0 28px rgba(0, 242, 254, 0.09);
+    }
+
+    /* Squircle Icon */
+    .lg-squircle {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: rgba(0, 242, 254, 0.11);
+      border: 1px solid rgba(0, 242, 254, 0.26);
+      color: var(--lg-cyan);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .lg-squircle.purple {
+      background: rgba(177, 34, 229, 0.13);
+      border-color: rgba(177, 34, 229, 0.3);
+      color: #d977ff;
+    }
+    .lg-squircle.emerald {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.28);
+      color: var(--lg-emerald);
+    }
+    .lg-squircle.amber {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.28);
+      color: var(--lg-amber);
+    }
+
+    /* Hero */
+    .hero-section {
+      padding: 64px 0 56px;
+    }
+    .hero-title {
+      font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: #ffffff;
+      text-shadow: 0 0 32px rgba(0, 242, 254, 0.22);
+    }
+    .hero-role {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--lg-cyan);
+      margin: 14px 0 18px;
+    }
+    .hero-desc {
+      color: var(--lg-muted);
+      font-size: 0.96rem;
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    .btn-cyber-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.24s ease;
+    }
+    .btn-cyber-primary {
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(79, 172, 254, 0.12));
+      color: #ffffff;
+      border: 1px solid rgba(0, 242, 254, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 24px rgba(0, 242, 254, 0.16);
+      backdrop-filter: blur(14px);
+    }
+    .btn-cyber-primary:hover {
+      background: linear-gradient(135deg, var(--lg-cyan), var(--lg-blue));
+      color: #04101a;
+      transform: translateY(-2px);
+    }
+    .btn-cyber-purple {
+      background: rgba(177, 34, 229, 0.14);
+      color: #f3e8ff;
+      border: 1px solid rgba(177, 34, 229, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+    }
+    .btn-cyber-purple:hover {
+      background: rgba(177, 34, 229, 0.28);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .btn-cyber-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: #dce7f3;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+    }
+    .btn-cyber-ghost:hover {
+      border-color: var(--lg-cyan);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Profile Visual */
+    .hero-visual-wrap {
+      position: relative;
+      max-width: 390px;
+      margin-left: auto;
+    }
+    .hero-photo-frame {
+      border-radius: 26px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(0, 242, 254, 0.18), rgba(177, 34, 229, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        var(--lg-highlight),
+        0 28px 60px rgba(0, 0, 0, 0.5);
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+    .hero-float-pill {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border-radius: 14px;
+      background: rgba(11, 20, 38, 0.72);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--lg-highlight), 0 14px 32px rgba(0, 0, 0, 0.45);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .hero-float-pill i { color: var(--lg-cyan); }
+    .float-1 { top: 18px; left: -24px; }
+    .float-2 { top: 48%; right: -22px; }
+    .float-3 { bottom: 20px; left: -16px; }
+
+    /* Section Eyebrow */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lg-cyan);
+      background: rgba(0, 242, 254, 0.08);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .section-eyebrow .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--lg-cyan);
+      box-shadow: 0 0 8px var(--lg-cyan);
+    }
+
+    /* Stats Strip */
+    .lg-stat {
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 100%;
+    }
+    .lg-stat-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+    .lg-stat-label {
+      font-size: 0.8rem;
+      color: var(--lg-muted);
+      margin-top: 2px;
+    }
+
+    /* Tech Stack Marquee (Container-aligned + Fade edges, zero blur on moving items for 60fps) */
+    .marquee-viewport {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      padding: 8px 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 13px;
+      background: rgba(15, 25, 45, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      color: #dce7f3;
+      font-size: 0.86rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .marquee-pill i { color: var(--lg-cyan); }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Frosted Filter Pills */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--lg-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .filter-pill:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .filter-pill.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(0, 242, 254, 0.18), rgba(79, 172, 254, 0.12));
+      border-color: rgba(0, 242, 254, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 242, 254, 0.12);
+    }
+
+    /* Tag pills */
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* Project card image */
+    .proj-thumb {
+      height: 190px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #0b1930, #122645);
+    }
+    .proj-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .lg-card:hover .proj-thumb img {
+      transform: scale(1.05);
+    }
+    .proj-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--lg-cyan);
+      background: rgba(5, 10, 22, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 242, 254, 0.32);
+    }
+
+    /* Timeline */
+    .timeline-item {
+      position: relative;
+      padding-left: 20px;
+      border-left: 1px solid rgba(0, 242, 254, 0.25);
+      padding-bottom: 18px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -5px; top: 5px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--lg-cyan);
+      box-shadow: 0 0 10px var(--lg-cyan);
+    }
+
+    /* Floating Terminal Button */
+    .term-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--lg-glass-strong);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(0, 242, 254, 0.38);
+      box-shadow: var(--lg-highlight), 0 14px 34px rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .term-fab span { color: var(--lg-cyan); font-family: monospace; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 72px;
+      padding: 54px 0 30px;
+      background: rgba(6, 13, 28, 0.72);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-micro {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(147, 166, 186, 0.75);
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 991.98px) {
+      .hero-visual-wrap { margin: 36px auto 0; }
+      .float-1, .float-2, .float-3 { position: static; margin-top: 10px; display: inline-flex; margin-right: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Compare Toggle Bar -->
+  <div class="preview-toolbar">
+    <span><i class="bi bi-stars text-info me-1"></i>Preview Mode:</span>
+    <button type="button" id="btnGlass" class="active">Liquid Glass</button>
+    <button type="button" id="btnBefore">Current Look</button>
+  </div>
+
+  <!-- Sticky Floating Glass Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="nav-shell">
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#expertise">About</a></li>
+          <li><a href="#projects">Project</a></li>
+          <li><a href="#cta">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+        <div class="nav-socials d-none d-md-flex">
+          <a href="#" class="nav-social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="nav-social-btn" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" class="nav-social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="section-eyebrow">
+              <span class="dot"></span>
+              <span>Available for Cyber Security &amp; Network Roles</span>
+            </div>
+            <h1 class="hero-title">Bergas Ahmad<br>Ardiansyah</h1>
+            <div class="hero-role">Cyber Security &amp; Network Engineer</div>
+            <p class="hero-desc">
+              Praktisi jaringan yang berfokus pada perancangan infrastruktur adaptif,
+              keamanan sistem, SIEM Wazuh, IDS Suricata/Snort, serta pengelolaan server
+              Linux &amp; Windows.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#projects" class="btn-cyber-glass btn-cyber-primary">
+                <span>View Work</span>
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <a href="#cta" class="btn-cyber-glass btn-cyber-purple">
+                <span>Let's Talk</span>
+              </a>
+              <a href="#" class="btn-cyber-glass btn-cyber-ghost">
+                <i class="bi bi-file-earmark-arrow-down"></i>
+                <span>Download CV</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-visual-wrap">
+              <div class="hero-photo-frame">
+                <img src="../public/assets/img/profile/profile-square-11.webp" alt="Bergas Ahmad Ardiansyah">
+              </div>
+              <div class="hero-float-pill float-1">
+                <i class="bi bi-shield-check"></i> SIEM &amp; SOC Lab
+              </div>
+              <div class="hero-float-pill float-2">
+                <i class="bi bi-hdd-network"></i> Cisco &amp; Mikrotik
+              </div>
+              <div class="hero-float-pill float-3">
+                <i class="bi bi-terminal"></i> Linux SysAdmin
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Stats Strip -->
+    <section class="py-3">
+      <div class="container">
+        <div class="row g-3 g-md-4">
+          <div class="col-6 col-lg-3">
+            <div class="lg-card lg-stat">
+              <span class="lg-squircle"><i class="bi bi-kanban"></i></span>
+              <div>
+                <div class="lg-stat-val">7+</div>
+                <div class="lg-stat-label">Projects Built</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="lg-card lg-stat">
+              <span class="lg-squircle emerald"><i class="bi bi-award"></i></span>
+              <div>
+                <div class="lg-stat-val">12+</div>
+                <div class="lg-stat-label">Certifications</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="lg-card lg-stat">
+              <span class="lg-squircle purple"><i class="bi bi-cpu"></i></span>
+              <div>
+                <div class="lg-stat-val">15+</div>
+                <div class="lg-stat-label">Security Tools</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="lg-card lg-stat">
+              <span class="lg-squircle amber"><i class="bi bi-shield-lock"></i></span>
+              <div>
+                <div class="lg-stat-val">SOC</div>
+                <div class="lg-stat-label">Blue Team Focus</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Expertise -->
+    <section id="expertise" class="py-5 mt-3">
+      <div class="container">
+        <div class="mb-4">
+          <div class="section-eyebrow"><span class="dot"></span><span>Core Expertise</span></div>
+          <h2 class="fw-bold text-white mb-1">Bidang Keahlian Utama</h2>
+          <p class="mb-0" style="color: var(--lg-muted); font-size: 0.92rem;">
+            Fokus pada keamanan jaringan, monitoring SIEM, dan otomasi infrastruktur server.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="lg-card h-100 d-flex flex-column">
+              <span class="lg-squircle mb-3"><i class="bi bi-router"></i></span>
+              <h5 class="text-white fw-semibold mb-2">Network Engineering</h5>
+              <p class="small mb-3" style="color: var(--lg-muted);">
+                Routing, switching, VLAN, VPN, dan firewall hardening untuk topologi adaptif.
+              </p>
+              <div class="mt-auto d-flex flex-wrap gap-1">
+                <span class="tag-pill">Cisco</span>
+                <span class="tag-pill">Mikrotik</span>
+                <span class="tag-pill">Firewall</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="lg-card h-100 d-flex flex-column">
+              <span class="lg-squircle purple mb-3"><i class="bi bi-shield-shaded"></i></span>
+              <h5 class="text-white fw-semibold mb-2">SOC &amp; Blue Team</h5>
+              <p class="small mb-3" style="color: var(--lg-muted);">
+                Deteksi intrusi, analisis log SIEM, dan simulasi respons insiden keamanan.
+              </p>
+              <div class="mt-auto d-flex flex-wrap gap-1">
+                <span class="tag-pill">Wazuh</span>
+                <span class="tag-pill">Suricata</span>
+                <span class="tag-pill">Snort</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="lg-card h-100 d-flex flex-column">
+              <span class="lg-squircle emerald mb-3"><i class="bi bi-server"></i></span>
+              <h5 class="text-white fw-semibold mb-2">System &amp; Virtualization</h5>
+              <p class="small mb-3" style="color: var(--lg-muted);">
+                Administrasi server Linux/Windows, Docker container, dan klaster Proxmox/VMware.
+              </p>
+              <div class="mt-auto d-flex flex-wrap gap-1">
+                <span class="tag-pill">Linux</span>
+                <span class="tag-pill">Proxmox</span>
+                <span class="tag-pill">Docker</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="lg-card h-100 d-flex flex-column">
+              <span class="lg-squircle amber mb-3"><i class="bi bi-bug"></i></span>
+              <h5 class="text-white fw-semibold mb-2">Pentest &amp; Forensics</h5>
+              <p class="small mb-3" style="color: var(--lg-muted);">
+                Vulnerability assessment, packet capture analysis, dan audit keamanan dasar.
+              </p>
+              <div class="mt-auto d-flex flex-wrap gap-1">
+                <span class="tag-pill">Wireshark</span>
+                <span class="tag-pill">Nmap</span>
+                <span class="tag-pill">Burp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee (Aligned inside .container with left/right fade) -->
+    <section class="py-4">
+      <div class="container">
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <div class="marquee-pill"><i class="bi bi-shield-check"></i> Wazuh SIEM</div>
+            <div class="marquee-pill"><i class="bi bi-activity"></i> Suricata IDS</div>
+            <div class="marquee-pill"><i class="bi bi-router"></i> Mikrotik</div>
+            <div class="marquee-pill"><i class="bi bi-hdd-network"></i> Cisco</div>
+            <div class="marquee-pill"><i class="bi bi-box-seam"></i> Docker</div>
+            <div class="marquee-pill"><i class="bi bi-layers"></i> Proxmox VE</div>
+            <div class="marquee-pill"><i class="bi bi-terminal"></i> Ubuntu Server</div>
+            <div class="marquee-pill"><i class="bi bi-github"></i> GitHub</div>
+            <!-- Duplicate for seamless loop -->
+            <div class="marquee-pill"><i class="bi bi-shield-check"></i> Wazuh SIEM</div>
+            <div class="marquee-pill"><i class="bi bi-activity"></i> Suricata IDS</div>
+            <div class="marquee-pill"><i class="bi bi-router"></i> Mikrotik</div>
+            <div class="marquee-pill"><i class="bi bi-hdd-network"></i> Cisco</div>
+            <div class="marquee-pill"><i class="bi bi-box-seam"></i> Docker</div>
+            <div class="marquee-pill"><i class="bi bi-layers"></i> Proxmox VE</div>
+            <div class="marquee-pill"><i class="bi bi-terminal"></i> Ubuntu Server</div>
+            <div class="marquee-pill"><i class="bi bi-github"></i> GitHub</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Snippet -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="lg-card h-100">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="lg-squircle"><i class="bi bi-briefcase"></i></span>
+                <h4 class="text-white fw-bold mb-0">Pengalaman Terbaru</h4>
+              </div>
+              <div class="timeline-item">
+                <div class="fw-semibold text-white">SOC Analyst Internship</div>
+                <div class="small mb-1" style="color: #d977ff;">2025 | PT. Krakatau Sarana Properti</div>
+                <p class="small mb-0" style="color: var(--lg-muted);">
+                  Menganalisis log aktivitas, mendeteksi anomali jaringan, dan simulasi tools SIEM.
+                </p>
+              </div>
+              <div class="timeline-item">
+                <div class="fw-semibold text-white">Junior Data Analyst</div>
+                <div class="small mb-1" style="color: #d977ff;">2023 - 2024 | Partai Persatuan Pembangunan</div>
+                <p class="small mb-0" style="color: var(--lg-muted);">
+                  Mengelola dan menganalisis data serta menyusun pelaporan hasil analisis yang akurat.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="lg-card h-100">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="lg-squircle purple"><i class="bi bi-mortarboard"></i></span>
+                <h4 class="text-white fw-bold mb-0">Pendidikan &amp; Skill</h4>
+              </div>
+              <div class="timeline-item">
+                <div class="fw-semibold text-white">Teknik Informatika (S1)</div>
+                <div class="small mb-0" style="color: #d977ff;">2025 - Sekarang | Universitas Trilogi</div>
+              </div>
+              <div class="timeline-item">
+                <div class="fw-semibold text-white">Cyber Security</div>
+                <div class="small mb-0" style="color: #d977ff;">2023 - 2025 | CEP CCIT FT Universitas Indonesia</div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <span class="tag-pill">Linux</span>
+                <span class="tag-pill">Cisco</span>
+                <span class="tag-pill">Wazuh</span>
+                <span class="tag-pill">Docker</span>
+                <span class="tag-pill">Suricata</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects + Frosted Filter Pills -->
+    <section id="projects" class="py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+          <div>
+            <div class="section-eyebrow"><span class="dot"></span><span>Featured Work</span></div>
+            <h2 class="fw-bold text-white mb-0">Studi Kasus Pilihan</h2>
+          </div>
+          <div class="filter-pills" id="projectFilters">
+            <button type="button" class="filter-pill active" data-cat="all">All</button>
+            <button type="button" class="filter-pill" data-cat="Security">Security</button>
+            <button type="button" class="filter-pill" data-cat="Server">Server</button>
+            <button type="button" class="filter-pill" data-cat="Network">Network</button>
+          </div>
+        </div>
+
+        <div class="row g-4" id="projectGrid">
+          <div class="col-md-6 col-lg-4 proj-col" data-cat="Security">
+            <div class="lg-card h-100 d-flex flex-column">
+              <div class="proj-thumb">
+                <img src="../public/assets/img/portfolio/wazuh1.png" alt="Wazuh Suricata">
+                <span class="proj-badge">Security</span>
+              </div>
+              <h5 class="text-white fw-semibold mb-2">Wazuh &amp; Suricata Integration</h5>
+              <p class="small mb-3" style="color: var(--lg-muted);">
+                Integrasi SIEM Wazuh dengan IDS Suricata untuk deteksi intrusi &amp; alerting real-time.
+              </p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="small text-info fw-semibold">Lihat Detail <i class="bi bi-arrow-up-right"></i></span>
+                <span class="tag-pill">SIEM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 proj-col" data-cat="Server">
+            <div class="lg-card h-100 d-flex flex-column">
+              <div class="proj-thumb">
+                <img src="../public/assets/img/portfolio/nextcloud1.png" alt="Nextcloud Docker">
+                <span class="proj-badge">Server</span>
+              </div>
+              <h5 class="text-white fw-semibold mb-2">Nextcloud Self-Hosted Docker</h5>
+              <p class="small mb-3" style="color: var(--lg-muted);">
+                Deployment private cloud storage berbasis Docker Compose dengan reverse proxy HTTPS.
+              </p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="small text-info fw-semibold">Lihat Detail <i class="bi bi-arrow-up-right"></i></span>
+                <span class="tag-pill">Docker</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 proj-col" data-cat="Network">
+            <div class="lg-card h-100 d-flex flex-column">
+              <div class="proj-thumb">
+                <img src="../public/assets/img/portfolio/casaos.png" alt="Home Lab Server">
+                <span class="proj-badge">Network</span>
+              </div>
+              <h5 class="text-white fw-semibold mb-2">Home Lab &amp; Network Segmentation</h5>
+              <p class="small mb-3" style="color: var(--lg-muted);">
+                Segmentasi VLAN, manajemen bandwidth Mikrotik, dan self-hosted dashboard lab.
+              </p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="small text-info fw-semibold">Lihat Detail <i class="bi bi-arrow-up-right"></i></span>
+                <span class="tag-pill">Mikrotik</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Glass Panel -->
+    <section id="cta" class="py-4">
+      <div class="container">
+        <div class="lg-card text-center py-5 px-4">
+          <div class="section-eyebrow"><span class="dot"></span><span>Open for Collaboration</span></div>
+          <h2 class="fw-bold text-white mb-2">Siap Berdiskusi Soal Infrastruktur &amp; Keamanan?</h2>
+          <p class="mx-auto mb-4" style="max-width: 560px; color: var(--lg-muted);">
+            Terbuka untuk peluang SOC Analyst, Network Engineer, maupun proyek keamanan sistem.
+          </p>
+          <a href="#" class="btn-cyber-glass btn-cyber-primary">
+            <i class="bi bi-envelope"></i>
+            <span>Hubungi Saya Sekarang</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-micro">Cyber Security &amp; Network</div>
+          <h5 class="text-white fw-bold mb-2">Bergas Ahmad Ardiansyah</h5>
+          <p class="small mb-0" style="color: var(--lg-muted);">
+            Membangun jaringan yang tangguh dan sistem yang terpantau aman.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-micro">Navigation</div>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="#" class="text-decoration-none text-secondary">Home</a></li>
+            <li><a href="#expertise" class="text-decoration-none text-secondary">About</a></li>
+            <li><a href="#projects" class="text-decoration-none text-secondary">Projects</a></li>
+            <li><a href="#cta" class="text-decoration-none text-secondary">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-6">
+          <div class="footer-micro">Direct Contact</div>
+          <div class="small text-light">Jakarta, Indonesia · GMT+7 (WIB)</div>
+          <div class="small mt-2" style="color: var(--lg-muted);">
+            © 2026 Bergas Ahmad Ardiansyah. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Terminal Trigger -->
+  <button type="button" class="term-fab" onclick="alert('Interactive Terminal (Ctrl+K) di production!')">
+    <span>&gt;_</span> Terminal
+  </button>
+
+  <script>
+    // Floating Glass Navbar on Scroll
+    const header = document.getElementById("siteHeader");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    });
+
+    // Interactive Filter Demo
+    document.querySelectorAll("#projectFilters .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#projectFilters .filter-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        document.querySelectorAll(".proj-col").forEach((col) => {
+          col.style.display = cat === "all" || col.dataset.cat === cat ? "" : "none";
+        });
+      });
+    });
+
+    // Compare Mode Toggle
+    const btnGlass = document.getElementById("btnGlass");
+    const btnBefore = document.getElementById("btnBefore");
+    btnGlass.addEventListener("click", () => {
+      document.body.classList.remove("compare-before");
+      btnGlass.classList.add("active");
+      btnBefore.classList.remove("active");
+    });
+    btnBefore.addEventListener("click", () => {
+      document.body.classList.add("compare-before");
+      btnBefore.classList.add("active");
+      btnGlass.classList.remove("active");
+    });
+  </script>
+</body>
+</html>

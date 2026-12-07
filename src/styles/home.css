@@ -1,11 +1,11 @@
-/* Tambahan Styling Khusus untuk Section Snippet di Home (dipindahkan persis dari index.html) */
-.snippet-section {
+/* Styling Khusus Halaman Home — di-scope ke body.index-page agar tidak bocor ke /about */
+body.index-page .snippet-section {
   padding: 80px 0;
   position: relative;
   z-index: 2;
 }
 
-.glass-card {
+.snippet-section .glass-card {
   background: rgba(17, 26, 38, 0.4);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -17,25 +17,25 @@
   height: 100%;
 }
 
-.glass-card:hover {
+.snippet-section .glass-card:hover {
   transform: translateY(-5px);
   border-color: rgba(0, 242, 254, 0.3);
   box-shadow: 0 15px 35px rgba(0, 242, 254, 0.1);
 }
 
 /* Resume Snippet List */
-.resume-snippet-list {
+body.index-page .resume-snippet-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.resume-snippet-list li {
+body.index-page .resume-snippet-list li {
   position: relative;
   padding-left: 20px;
   margin-bottom: 20px;
   border-left: 2px solid var(--accent-cyan);
 }
-.resume-snippet-list li::before {
+body.index-page .resume-snippet-list li::before {
   content: '';
   position: absolute;
   left: -6px;
@@ -46,32 +46,32 @@
   background: var(--accent-cyan);
   box-shadow: 0 0 10px var(--accent-cyan);
 }
-.resume-snippet-list h4 {
+body.index-page .resume-snippet-list h4 {
   font-size: 1.1rem;
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 5px;
 }
-.resume-snippet-list .date {
+body.index-page .resume-snippet-list .date {
   font-size: 0.85rem;
   color: var(--accent-purple);
   font-weight: 500;
   margin-bottom: 5px;
 }
-.resume-snippet-list p {
+body.index-page .resume-snippet-list p {
   font-size: 0.95rem;
   color: #a3b3bc;
   margin: 0;
 }
 
 /* CTA Section (Contact) */
-.cta-section {
+body.index-page .cta-section {
   background: linear-gradient(180deg, rgba(11, 17, 26, 0) 0%, rgba(17, 26, 38, 0.8) 100%);
   padding: 100px 0;
   text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
-.cta-title {
+body.index-page .cta-title {
   font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 800;
   line-height: 1.2;
@@ -79,20 +79,215 @@
 }
 
 /* Footer */
-.modern-footer {
+body.index-page .modern-footer {
   background-color: #060a0f;
   padding: 40px 0 20px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   color: #a3b3bc;
   text-align: center;
 }
-.footer-socials a {
+body.index-page .footer-socials a {
   color: #a3b3bc;
   font-size: 1.2rem;
   margin: 0 10px;
   transition: 0.3s;
 }
-.footer-socials a:hover {
+body.index-page .footer-socials a:hover {
   color: var(--accent-cyan);
   transform: translateY(-3px);
+}
+
+/* Dynamic Stats Strip */
+body.index-page .stats-strip {
+  padding: 10px 0 40px;
+  position: relative;
+  z-index: 2;
+}
+
+body.index-page .stat-card {
+  background: rgba(17, 26, 38, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.25s ease;
+  height: 100%;
+}
+
+body.index-page .stat-card:hover {
+  border-color: rgba(0, 242, 254, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 242, 254, 0.1);
+}
+
+body.index-page .stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(0, 242, 254, 0.1);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  color: #00f2fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+body.index-page .stat-value {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+body.index-page .stat-label {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+
+/* Core Expertise 4 Pillars */
+body.index-page .section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #00f2fe;
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+body.index-page .section-eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00f2fe;
+  box-shadow: 0 0 8px #00f2fe;
+}
+
+body.index-page .pillar-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.14), rgba(177, 34, 229, 0.14));
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  color: #00f2fe;
+}
+
+body.index-page .pillar-card h4 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+body.index-page .pillar-card p {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+body.index-page .pillar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body.index-page .pillar-tags span {
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+}
+
+/* Tech Stack Infinite Marquee — sejajar .container + fade kiri/kanan */
+body.index-page .marquee-section {
+  padding: 28px 0;
+  position: relative;
+  z-index: 2;
+}
+
+body.index-page .marquee-viewport {
+  overflow: hidden;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+body.index-page .marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 18px;
+  animation: home-marquee-scroll 28s linear infinite;
+}
+
+body.index-page .marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes home-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+body.index-page .marquee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgba(17, 26, 38, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.2s ease;
+}
+
+body.index-page .marquee-pill:hover {
+  border-color: rgba(0, 242, 254, 0.45);
+}
+
+body.index-page .marquee-pill img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }

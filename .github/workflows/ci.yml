@@ -1,0 +1,36 @@
+name: CI Build & Typecheck
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify Modular Monolith boundary (src/shared -> src/modules)
+        run: |
+          if grep -rn "@/modules/" src/shared; then
+            echo "Boundary violation detected in src/shared!"
+            exit 1
+          fi
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Production build
+        run: npm run build

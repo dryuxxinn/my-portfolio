@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
-import {
-  certificates,
-  educations,
-  experiences,
-  profileSettings,
-  skills,
-  tools,
-} from "@/data/portfolio";
+import { getCertificates } from "@/modules/certificates/repository";
+import { getProfileSettings } from "@/modules/profile/repository";
+import { getFullResumeData } from "@/modules/resume/repository";
 
-export const metadata: Metadata = {
-  title: "About - Bergas Ardiansyah",
-};
+export const revalidate = 60;
 
-export default function AboutPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getProfileSettings();
+  return { title: `About - ${profile.full_name}` };
+}
+
+export default async function AboutPage() {
+  const [profile, { educations, skills, tools, experiences }, certificates] =
+    await Promise.all([
+      getProfileSettings(),
+      getFullResumeData(),
+      getCertificates(),
+    ]);
+
   const courseCerts = certificates.filter((c) => c.category === "course");
   const workshopCerts = certificates.filter((c) => c.category === "workshop");
   const volunteerCerts = certificates.filter((c) => c.category === "volunteer");
@@ -77,7 +82,12 @@ export default function AboutPage() {
                     {tools.map((tool) => (
                       <div className="col-4 col-md-3" key={tool.id}>
                         <div className="tool-icon-wrapper">
-                          <img src={tool.icon_url} alt={tool.name} />
+                          <img
+                            src={tool.icon_url}
+                            alt={tool.name}
+                            loading="lazy"
+                            decoding="async"
+                          />
                           <p>{tool.name}</p>
                         </div>
                       </div>
@@ -124,7 +134,7 @@ export default function AboutPage() {
           <p>
             Go to{" "}
             <a
-              href={profileSettings.linkedin_url}
+              href={profile.linkedin_url}
               target="_blank"
               rel="noopener noreferrer"
               className="text-gradient-purple fw-bold"
@@ -148,6 +158,8 @@ export default function AboutPage() {
                       src={cert.image_url}
                       alt={cert.title}
                       className="img-fluid"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="portfolio-overlay">
                       <a
@@ -183,6 +195,8 @@ export default function AboutPage() {
                       src={cert.image_url}
                       alt={cert.title}
                       className="img-fluid"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="portfolio-overlay">
                       <a
@@ -220,6 +234,8 @@ export default function AboutPage() {
                       src={cert.image_url}
                       alt={cert.title}
                       className="img-fluid"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="portfolio-overlay">
                       <a
