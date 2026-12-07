@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getProfileSettings } from "@/modules/profile/repository";
 import ProjectFilterGrid from "@/modules/projects/components/ProjectFilterGrid";
 import { getPublishedProjects } from "@/modules/projects/repository";
+import "@/styles/project.css";
 
 export const revalidate = 60;
 
@@ -15,6 +16,11 @@ export default async function ProjectPage() {
 
   return (
     <main className="main" style={{ paddingTop: "120px" }}>
+      <link
+        href="/assets/vendor/glightbox/css/glightbox.min.css"
+        rel="stylesheet"
+        precedence="default"
+      />
       <section id="portfolio" className="portfolio section">
         <div className="container section-title" data-aos="fade-up">
           <h2>

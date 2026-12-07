@@ -147,7 +147,7 @@ export const fallbackProjects: ProjectItem[] = [
     category_badge: "Server",
     project_date: "Maret 2025",
     client_or_context: "Cyber Security Ethics Project - CCIT",
-    thumbnail_url: "/assets/img/portfolio/blog.png",
+    thumbnail_url: "/assets/img/portfolio/blog.jpg",
     gallery_urls: [
       "/assets/img/portfolio/blog1.webp",
       "/assets/img/portfolio/blog2.webp",

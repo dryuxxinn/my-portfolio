@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContactForm from "@/modules/messages/components/ContactForm";
 import { getProfileSettings } from "@/modules/profile/repository";
+import "@/styles/contact.css";
 
 export const revalidate = 60;
 

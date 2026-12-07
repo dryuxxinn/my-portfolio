@@ -22,7 +22,7 @@
   min-height: 100vh;
   background-color: var(--ad-bg);
   color: var(--ad-text);
-  font-family: "Poppins", "Roboto", sans-serif;
+  font-family: var(--font-poppins), var(--font-roboto), "Poppins", "Roboto", sans-serif;
   position: relative;
   overflow-x: hidden;
   isolation: isolate;

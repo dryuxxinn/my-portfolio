@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import Script from "next/script";
 import { getProfileSettings } from "@/modules/profile/repository";
 import { getPublishedProjects } from "@/modules/projects/repository";
 import { getFullResumeData } from "@/modules/resume/repository";
@@ -5,6 +7,27 @@ import TerminalOverlay from "@/modules/terminal/components/TerminalOverlay";
 import Footer from "@/shared/components/public/Footer";
 import Header from "@/shared/components/public/Header";
 import VendorInit from "@/shared/components/public/VendorInit";
+import "@/styles/terminal.css";
+import "@/styles/footer.css";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getProfileSettings();
+  const title =
+    profile.seo_title?.trim() ||
+    `${profile.full_name} - ${profile.typed_roles[0] ?? "Cyber Security Network Engineer"}`;
+  const description = profile.seo_description?.trim() || profile.hero_bio;
+
+  return {
+    title,
+    description,
+    keywords: [
+      "Portfolio Network Administrator",
+      "Cyber Security Engineer",
+      "Network Engineer",
+      profile.full_name,
+    ],
+  };
+}
 
 export default async function PublicLayout({
   children,
@@ -19,6 +42,11 @@ export default async function PublicLayout({
 
   return (
     <>
+      <link
+        href="/assets/vendor/aos/aos.css"
+        rel="stylesheet"
+        precedence="default"
+      />
       <div className="bg-glow orb-1"></div>
       <div className="bg-glow orb-2"></div>
 
@@ -96,6 +124,11 @@ export default async function PublicLayout({
       </a>
 
       <VendorInit />
+      <Script src="/assets/vendor/aos/aos.js" strategy="afterInteractive" />
+      <Script
+        src="/assets/vendor/glightbox/js/glightbox.min.js"
+        strategy="lazyOnload"
+      />
     </>
   );
 }

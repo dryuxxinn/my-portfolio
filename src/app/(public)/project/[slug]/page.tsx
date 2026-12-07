@@ -7,6 +7,7 @@ import {
   getProjectBySlug,
   getPublishedProjectSlugs,
 } from "@/modules/projects/repository";
+import "@/styles/project-details.css";
 
 export const revalidate = 60;
 
@@ -49,6 +50,16 @@ export default async function ProjectDetailPage({
 
   return (
     <main className="main" style={{ paddingTop: "120px" }}>
+      <link
+        href="/assets/vendor/swiper/swiper-bundle.min.css"
+        rel="stylesheet"
+        precedence="default"
+      />
+      <link
+        href="/assets/vendor/glightbox/css/glightbox.min.css"
+        rel="stylesheet"
+        precedence="default"
+      />
       <ProjectViewTracker slug={project.slug} />
       <section id="portfolio-details" className="portfolio-details section">
         <div className="container" data-aos="fade-up" data-aos-delay="100">

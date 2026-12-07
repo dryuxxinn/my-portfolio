@@ -24,6 +24,11 @@ export default async function AboutPage() {
 
   return (
     <main className="main" style={{ paddingTop: "120px" }}>
+      <link
+        href="/assets/vendor/glightbox/css/glightbox.min.css"
+        rel="stylesheet"
+        precedence="default"
+      />
       <section id="resume" className="resume section">
         <div className="container section-title" data-aos="fade-up">
           <h2>

@@ -12,6 +12,7 @@ import {
   getHomeResumeData,
 } from "@/modules/resume/repository";
 import TypedText from "@/shared/components/public/TypedText";
+import "@/styles/home.css";
 
 export const revalidate = 60;
 
